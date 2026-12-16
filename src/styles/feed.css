@@ -1,0 +1,190 @@
+.feed-controls, .tabs, .post-header, .post-byline, .post-tools, .cover-head, .photo-controls, .actions {
+  display: flex;
+  align-items: center;
+}
+.feed-controls { gap: 16px; margin-bottom: 25px }
+.feed-controls h1 { margin: 0 auto 0 0 }
+.tabs { gap: 5px }
+.tabs button {
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.018em;
+  color: var(--muted);
+  padding: 9px 16px;
+  border-radius: 40px;
+  min-height: 41px;
+}
+.tabs button:hover { color: var(--text); background: var(--soft) }
+.tabs button[aria-pressed=true] { color: var(--bg); background: var(--text) }
+.filters .popup-trigger { color: var(--text); border: 1px solid var(--line) }
+.filters .popup-trigger:is(:hover, [aria-expanded=true]) { color: var(--active); background: var(--wash); border-color: transparent }
+.filters .pop-body { width: 270px; display: grid; padding: 18px; gap: 14px }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 20px }
+.chips button, .post-topic, .skill-list span, .work-format, .resume-speciality {
+  padding: 7px 13px;
+  border-radius: 30px;
+  color: var(--active);
+  background: var(--wash);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.post-list { display: grid; grid-template-columns: minmax(0, 1fr) }
+.post + .post { border-top: 1px solid var(--line); margin-top: 29px; padding-top: 30px }
+.post-header { gap: 10px; margin-bottom: 16px }
+.post-byline { min-width: 0; gap: 11px }
+.author-name {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -.018em;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  line-height: 1.4;
+  min-width: 0;
+}
+.author-name .avatar { margin-right: 5px }
+.author-name span:not(.avatar) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.verified { color: white; fill: var(--brand); stroke-width: 2.4 }
+.post-byline small, .post-byline time { white-space: nowrap }
+.post-header .post-topic { margin-left: auto; background: var(--soft); color: var(--body); font-size: 12px; flex: none }
+.post-header .post-tools { margin-right: -6px }
+.post > h2 { font-size: clamp(24px, 2.25vw, 31px); letter-spacing: -.045em; margin-bottom: 11px }
+.post-header .post-topic:hover { color: var(--active); background: var(--wash) }
+.post-header .author-name:hover, .post > h2 a:hover { color: var(--active) }
+.post-text, .comment p, .profile-inner p, .detail-section p { white-space: pre-wrap }
+.post-text { color: var(--body); font-size: 17px; line-height: 1.64; letter-spacing: -.012em; overflow-wrap: anywhere }
+.post > .text-link { margin-top: 11px }
+
+/* Photo posts */
+.gallery {
+  background: #222b38;
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius);
+  width: 100%;
+  aspect-ratio: 1.84;
+  color: white;
+  --edge: clamp(20px, 2vw, 28px);
+}
+.gallery:not(.cover) { margin-top: 18px }
+.gallery.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 354px;
+  margin-bottom: 18px;
+  padding: 21px var(--edge) var(--edge);
+  gap: 70px;
+}
+.photo-open { position: absolute; inset: 0; width: 100%; height: 100%; cursor: zoom-in; border-radius: inherit; overflow: hidden }
+.photo-open img { display: block; object-fit: cover; width: 100%; height: 100% }
+.cover .photo-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #09132329, transparent 25%);
+}
+.cover-copy, .cover-head { position: relative; pointer-events: none }
+.cover-head { z-index: 1; justify-content: space-between; gap: 10px }
+.cover-head > *, .cover-copy a { pointer-events: auto }
+.cover-head .post-topic { color: #141921; background: white; padding: 9px 15px }
+.cover-head .post-topic:hover { background: #e6ecff; color: #1238a4 }
+.cover-head .post-tools { gap: 8px }
+.cover-head .post-tools :is(.icon, .popup-trigger), .photo-controls button, .gallery .close {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  color: white;
+  border: 1px solid #ffffff47;
+  background: #0c162d61;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.cover-head .post-tools :is(.icon, .popup-trigger):is(:hover, [aria-expanded=true], [aria-pressed=true]),
+.photo-controls button:hover, .gallery .close:hover { background: white; color: #152037 }
+.cover-head .post-tools .save[aria-pressed=true] { color: #194dec }
+.gallery :is(.photo-open, .author-name, h2 a, .post-topic, button):focus-visible { outline-color: #ffdf57 }
+.gallery .pop-body :focus-visible { outline-color: var(--active) }
+.cover-copy { text-shadow: 0 2px 14px #0005; isolation: isolate }
+.cover-copy::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -105px calc(-1 * var(--edge)) calc(-1 * var(--edge));
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: linear-gradient(transparent, #030c1c80 105px, #030913d6);
+}
+.cover-copy h2 {
+  font-size: clamp(34px, 3.55vw, 49px);
+  font-weight: 800;
+  letter-spacing: -.052em;
+  line-height: 1.12;
+  text-wrap: balance;
+  margin-bottom: 17px;
+}
+.cover-copy a:hover { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .12em }
+.cover-copy .post-byline { min-height: 40px }
+.cover:has(> .photo-controls) .post-byline { padding-right: 155px }
+.cover-copy .avatar { border: 1.5px solid white; text-shadow: none }
+.cover-copy time, .cover-copy small { color: #fffffff0; font-weight: 600 }
+.photo-controls { position: absolute; bottom: var(--edge); right: var(--edge); gap: 8px }
+.counter { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 6px; text-shadow: 0 1px 5px #000c }
+.gallery:not(.cover) .counter, dialog .counter { padding: 5px 11px; background: #09122390; border-radius: 30px }
+.gallery .close { position: absolute; top: 16px; right: 16px }
+.gallery dialog { width: min(1050px, 96vw); border-radius: 18px; padding: 0; border: 0; background: #0e1013; color: white; overflow: hidden; overscroll-behavior: contain }
+.gallery dialog::backdrop { background: #04070de3 }
+.gallery dialog img { object-fit: contain; width: 100%; height: auto; max-height: 88dvh }
+body:has(dialog[open]) { overflow: hidden }
+
+/* Discussion */
+.actions { gap: 9px; margin-top: 19px }
+.actions button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--body);
+  background: var(--soft);
+  gap: 8px;
+  padding: 0 16px;
+  min-height: 41px;
+  border-radius: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.actions .share { margin-left: auto; background: none; padding-inline: 9px; color: var(--muted) }
+.actions button:is([aria-pressed=true], [aria-expanded=true], :hover) { color: var(--active); background: var(--wash) }
+.save[aria-pressed=true] { color: var(--active) }
+.actions .like:is([aria-pressed=true], :hover) { color: var(--danger); background: color-mix(in srgb, var(--danger) 11%, transparent) }
+:is(.like, .save)[aria-pressed=true] svg { fill: currentColor }
+.poll { display: grid; gap: 9px; margin: 20px 0 9px }
+.poll button {
+  position: relative;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border-radius: 12px;
+  background: linear-gradient(to right, var(--wash) var(--percent), var(--soft) var(--percent));
+  text-align: left;
+  padding: 12px 15px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 600;
+}
+.poll b { margin-left: auto }
+.poll button:is(:hover, [aria-pressed=true]) { color: var(--active); box-shadow: inset 0 0 0 1px var(--active) }
+.comments { border-top: 1px solid var(--line); margin-top: 20px; padding: 21px 0 8px; display: grid; gap: 18px }
+.comment { display: flex; gap: 11px; font-size: 14px; align-items: flex-start }
+.comment div { flex: 1; min-width: 0 }
+.comment p { color: var(--body); margin-top: 3px }
+.comment time { margin-left: 6px; font-size: 12px }
+form.comment { align-items: center }
+.comment .icon:not(.danger) { color: var(--active) }

@@ -1,0 +1,108 @@
+.section-tabs { margin: -4px 0 24px; flex-wrap: wrap }
+.section-tabs small { margin-left: 4px; color: inherit; opacity: .8 }
+.section-title { margin: 32px 0 22px }
+.profile-cover {
+  width: 100%;
+  height: 155px;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.profile-inner { position: relative; margin-top: -43px; padding: 0 var(--inset) var(--inset) }
+.profile-row { display: flex; align-items: end; justify-content: space-between; gap: 14px }
+.profile-row > .button { transform: translateY(7px) }
+.profile-row .avatar { border: 4px solid var(--surface) }
+.profile h1 { margin: 15px 0 4px; font-size: 30px }
+.profile-inner p { margin: 14px 0; font-size: 16px; color: var(--body) }
+.profile + .section-tabs { margin-top: 28px }
+.people-list { padding: 6px var(--inset) }
+.people-list .person { padding-block: 18px }
+.people-list .person + .person { border-top: 1px solid var(--line) }
+.people-list .person .stack b { font-size: 17px }
+.people-list .avatar { min-width: 48px; min-height: 48px }
+.people-list .follow { width: 40px; height: 40px }
+.sheet, .vacancy-card, .resume-card, .resume-detail-card, .resume-form-card { padding: var(--inset) }
+.sheet { display: grid; gap: 20px; margin-bottom: 18px; grid-template-columns: minmax(0, 1fr) }
+.sheet > :is(.button, .text-link) { justify-self: start }
+.sheet .person { padding: 0 }
+.sheet .person select { width: auto; max-width: 51%; font-size: 14px }
+.sheet .row small { margin-left: auto }
+.editor-bottom { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; gap: 18px }
+.editor-bottom .danger { margin-left: auto }
+.thumbnails { display: flex; flex-wrap: wrap; gap: 9px }
+.thumbnails div { position: relative }
+.thumbnails img { border-radius: 11px; object-fit: cover }
+.thumbnails button { background: var(--surface); width: 25px; height: 25px; position: absolute; top: 5px; right: 5px }
+.poll-editor, .rate-list, .resume-form, .resume-contact-card dl { display: grid; gap: 16px }
+.poll-editor div, .city-search { display: flex; gap: 10px }
+.poll-editor button { justify-self: start }
+.about p, .page-heading p, .vacancy-description, .resume-summary, .detail-section { color: var(--body); line-height: 1.7 }
+.weather-now { font-size: 56px; font-weight: 800; line-height: 1.25; display: flex; align-items: center; gap: 14px }
+.rate-list > div { display: grid; align-items: center; grid-template-columns: 3em 1fr auto; column-gap: 12px; font-variant-numeric: tabular-nums }
+.rate-list small { grid-column: 3; text-align: right }
+.rate-list span { color: var(--body); font-size: 14px }
+.convert { display: grid; grid-template-columns: minmax(0, 1fr) 100px; gap: 10px; align-items: center }
+.convert output { color: var(--active); font-weight: 800; font-size: 19px; padding-left: 12px; overflow-wrap: anywhere }
+.page-heading { margin: 0 0 24px }
+.page-heading h1 { margin-bottom: 10px }
+.page-heading-row, .vacancy-card-bottom, .vacancy-card-heading, .resume-detail-header, .resume-card-top, .detail-actions, .form-actions, .vacancy-action, .results-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.page-heading-row, .vacancy-card-bottom, .results-heading, .resume-card-top { justify-content: space-between }
+.vacancy-toolbar, .search-panel, .form-grid, .resume-grid { display: grid; gap: 18px }
+.vacancy-toolbar, .search-panel { padding: 21px 24px; background: var(--soft); border-radius: var(--radius) }
+.vacancy-toolbar, .form-grid, .resume-grid, .job-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.search-panel { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end }
+.search-reset { height: 46px; color: var(--active); padding-inline: 8px; font-weight: 700 }
+.search-reset:hover, .cancel-link:hover { text-decoration: underline }
+.wide input, .wide select, .wide textarea { background-color: var(--surface) }
+.resume-form-card :is(input, select, textarea) { background-color: var(--soft) }
+.results-heading { margin: 33px 0 18px; font-size: 22px; letter-spacing: -.03em; font-weight: 800 }
+.results-heading span, .vacancy-title p, .vacancy-note, .resume-location, .resume-contact-card dt { color: var(--muted); font-size: 14px; font-weight: 500 }
+.vacancy-list { display: grid; gap: 18px }
+.vacancy-card { display: flex; flex-direction: column }
+.vacancy-card-bottom { margin-top: auto; gap: 22px }
+.vacancy-card-heading { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 14px; align-items: start }
+.vacancy-card-heading .work-format { grid-area: 2 / 2; justify-self: start; font-size: 12px; padding: 4px 10px }
+.vacancy-card-heading .save { grid-area: 1 / 3; margin-right: -6px }
+.vacancy-action { width: 100%; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 18px }
+.vacancy-card h3, .resume-card h3 { font-size: 22px }
+.empty-icon { font-size: 36px; line-height: 1; color: var(--active) }
+
+.vacancy-title { flex: 1; min-width: 0 }
+.vacancy-title p { margin-top: 4px }
+.vacancy-title p span { padding: 0 5px }
+.vacancy-description, .resume-summary { margin: 15px 0 19px }
+.vacancy-action strong { font-variant-numeric: tabular-nums; font-size: 19px; letter-spacing: -.03em }
+.vacancy-note { margin: 20px 4px }
+.skill-list { display: flex; flex-wrap: wrap; gap: 7px }
+.skill-list span { background: var(--soft); color: var(--body) }
+.company-mark, .resume-avatar { width: 47px; height: 47px; display: grid; place-items: center; background: var(--wash); color: var(--active); font-size: 20px; font-weight: 800; border-radius: 14px }
+.resume-card:nth-child(even) .resume-avatar, .vacancy-card:nth-child(even) .company-mark { background: #d7f2eb; color: #146750 }
+.resume-card:nth-child(3n) .resume-avatar, .vacancy-card:nth-child(3n) .company-mark { background: #ffe599; color: #5a410f }
+.resume-avatar { border-radius: 50% }
+.resume-card-link:hover { text-decoration: underline }
+.resume-card:focus-within, .vacancy-card:focus-within { border-color: var(--active) }
+.resume-detail-card, .resume-form-card { margin-inline: auto }
+.wide:has(.resume-detail-card, .resume-form-card) { max-width: 960px; margin-inline: auto }
+
+.resume-card { display: flex; flex-direction: column }
+.resume-card h3 { margin: 16px 0 6px }
+.resume-card .skill-list { margin-top: auto }
+.resume-card-link { align-self: flex-start; margin-top: 20px }
+.resume-form { gap: 28px }
+.form-field-wide { grid-column: 1 / -1 }
+.form-field small { font-weight: 500 }
+.resume-avatar-large { height: 68px; width: 68px; flex-shrink: 0; font-size: 28px }
+.resume-detail-header > div { flex: 1; min-width: 180px }
+.resume-detail-header h1 { margin: 0 0 6px; font-size: 25px }
+.detail-speciality { color: var(--active); font-weight: 700 }
+.resume-detail-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); align-items: start; gap: 24px; margin: 28px 0 }
+.detail-section + .detail-section { margin-top: 25px }
+.detail-section h3 { margin-bottom: 10px; color: var(--text) }
+.resume-contact-card { padding: 20px; border-radius: 16px; background: var(--soft) }
+.resume-contact-card dl { margin: 16px 0; gap: 10px }
+.detail-actions, .form-actions { border-top: 1px solid var(--line); padding-top: 22px }
+.detail-actions .danger, .detail-actions .button-danger { margin-left: auto }

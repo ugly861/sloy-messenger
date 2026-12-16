@@ -1,0 +1,160 @@
+@font-face {
+  font-family: Manrope;
+  src: url('./assets/Manrope.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --bg: #fff;
+  --surface: #fff;
+  --soft: #f3f5f7;
+  --text: #12151b;
+  --body: #323840;
+  --muted: #656d79;
+  --line: #e2e6eb;
+  --brand: #2456f6;
+  --on-brand: #fff;
+  --active: #174bdc;
+  --wash: #eaf0ff;
+  --danger: #be2846;
+  --radius: 22px;
+  --top: 78px;
+  --gap: clamp(32px, 4vw, 58px);
+  --inset: clamp(20px, 2.45vw, 34px);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--top) + 32px);
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #121417;
+  --surface: #1b1e22;
+  --soft: #24292f;
+  --text: #f9fafe;
+  --body: #e2e6ec;
+  --muted: #a7b0bf;
+  --line: #333943;
+  --active: #96b5ff;
+  --wash: #243457;
+  --danger: #ff8c9d;
+}
+
+* { box-sizing: border-box }
+body, h1, h2, h3, p, dl, dd, fieldset { margin: 0 }
+body { min-width: 320px }
+img, svg { display: block }
+svg { flex-shrink: 0; stroke-width: 1.85 }
+button, input, select, textarea { font: inherit; color: inherit; min-width: 0 }
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer }
+a { color: inherit; text-decoration: none }
+button { background: none; border: 0; padding: 0 }
+button:disabled { opacity: .54; cursor: default }
+:focus-visible { outline: 3px solid var(--active); outline-offset: 3px }
+main:focus { outline: none }
+::selection { color: #0d2362; background: #b3ccff }
+h1, h2, h3, b, strong { line-height: 1.28; overflow-wrap: anywhere }
+h1, h2, h3 { text-wrap: pretty; letter-spacing: -.035em; font-weight: 800 }
+h1 { font-size: clamp(36px, 3.3vw, 48px); line-height: 1.12; letter-spacing: -.055em; margin-bottom: 28px }
+h2 { font-size: 23px }
+h3 { font-size: 20px }
+p, dd, a, label, small { overflow-wrap: anywhere }
+small, .muted, time { color: var(--muted); font-size: 13px }
+label { display: grid; gap: 7px; font-size: 14px; font-weight: 700; min-width: 0 }
+input:not([type=file]), textarea, select {
+  border-radius: 13px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+  font-size: 15px;
+  font-weight: 500;
+}
+textarea { resize: vertical; line-height: 1.6 }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1 }
+select { cursor: pointer }
+fieldset { padding: 0; border: 0; min-width: 0 }
+legend { font-size: 18px; font-weight: 800; padding: 0; margin-bottom: 14px }
+.sr-only, .skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip:focus { position: fixed; top: 10px; left: 10px; z-index: 99; background: var(--surface); padding: 10px }
+.panel, .vacancy-card, .resume-card, .resume-detail-card, .resume-form-card, .empty-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.button, .text-link, .back-link, .icon, .popup-trigger, .follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 700;
+}
+.button { border-radius: 99px; padding: 12px 21px; font-size: 14px; min-height: 46px }
+.button svg { width: 19px; height: 19px }
+.button-primary { background: var(--brand); color: var(--on-brand) }
+.button-primary:hover:not(:disabled) { background: #113ec7 }
+.button-secondary { background: var(--soft); color: var(--body) }
+.button-secondary:hover:not(:disabled), .button-secondary[aria-pressed=true] { background: var(--wash); color: var(--active) }
+.icon, .popup-trigger { width: 41px; height: 41px; border-radius: 50%; color: var(--muted); flex-shrink: 0 }
+.icon:hover:not(:disabled), .popup-trigger:hover, .popup-trigger[aria-expanded=true] { background: var(--soft); color: var(--active) }
+.icon svg:not([width="16"]):not([width="15"]), .popup-trigger svg[width="24"] { width: 21px; height: 21px }
+.text-link, .back-link, .about a, .resume-contact-card dd a, .resume-card-link { color: var(--active); font-weight: 700; font-size: 14px }
+.text-link:hover, .about a:hover, .back-link:hover, .resume-contact-card dd a:hover, .resume-card-link:hover { text-decoration: underline }
+.back-link { margin: 4px 0 21px }
+.back-link svg { width: 18px }
+.danger, .button-danger, .pop-body .danger { color: var(--danger) }
+.button-danger:hover, button.danger:hover { background: color-mix(in srgb, var(--danger) 9%, transparent) }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+.stack { display: grid; min-width: 0; gap: 3px; line-height: 1.35 }
+.avatar {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  flex: none;
+  background: var(--wash);
+  color: var(--active);
+  font-weight: 800;
+  overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover }
+.empty-panel { display: grid; justify-items: center; text-align: center; padding: 50px 20px; gap: 12px }
+.empty-panel p { color: var(--muted); max-width: 43ch }
+.empty-panel > svg { color: var(--active); margin-bottom: 8px }
+.toast:not(:empty) {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 14px;
+  background: #151b24;
+  box-shadow: 0 8px 26px #14162a25;
+  width: max-content;
+  max-width: 90%;
+  z-index: 100;
+  font-size: 14px;
+}
+.warning { text-align: center; padding: 10px; background: #fff0cb; color: #623e01 }
+@media (prefers-reduced-motion: no-preference) {
+  button, a { transition: color .14s, background-color .14s }
+  .pop-body, .toast:not(:empty), .comments { animation: reveal .15s ease-out }
+  @keyframes reveal { from { opacity: 0 } }
+}
